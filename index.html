@@ -24,6 +24,7 @@
   h2 { font-size:16px; margin:28px 0 4px; padding-top:18px; border-top:1px solid var(--line); }
   label, .lbl { display:block; font-weight:600; font-size:14px; margin:16px 0 6px; }
   .req { color:var(--red); margin-left:2px; }
+  .muted-s { font-size:13px; color:var(--muted); margin:6px 0 0; }
   .hint { font-weight:400; color:var(--muted); font-size:12px; margin-left:4px; }
   input[type=text], input[type=tel], input[type=number], input[type=file], select, textarea {
     width:100%; padding:12px 14px; font-size:15px; border:1px solid var(--line); border-radius:10px; font-family:inherit; background:#fff; }
@@ -80,7 +81,7 @@
 
     <form id="applyForm" novalidate>
       <h2>기본 정보</h2>
-      <label for="name">성함<span class="req">*</span></label>
+      <label for="name">성함 (실명)<span class="req">*</span></label>
       <input type="text" id="name" name="name" required autocomplete="name">
 
       <span class="lbl">성별<span class="req">*</span></span>
@@ -89,20 +90,56 @@
         <label><input type="radio" name="gender" value="여성"> 여성</label>
       </div>
 
-      <label for="birthYear">출생연도<span class="req">*</span><span class="hint">예: 1995</span></label>
+      <label for="birthYear">출생연도<span class="req">*</span><span class="hint">연령 제한 확인용 · 예: 1995</span></label>
       <input type="number" id="birthYear" name="birthYear" required min="1990" max="2001" inputmode="numeric">
 
-      <label for="phone">연락처<span class="req">*</span></label>
+      <label for="phone">연락처 (휴대폰 번호)<span class="req">*</span><span class="hint">승인 안내 및 당일 매칭 결과 문자 발송용</span></label>
       <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000" autocomplete="tel">
 
-      <h2>신원 확인</h2>
-      <label for="job">직장명 / 직군<span class="req">*</span></label>
-      <input type="text" id="job" name="job" required placeholder="예: ○○전자 / 마케팅">
+      <label for="region">거주 지역 (시/구 단위)<span class="req">*</span></label>
+      <input type="text" id="region" name="region" required maxlength="30" placeholder="예: 서울 강남구, 경기 성남시">
 
-      <label for="idPhoto">직업 확인 서류 (명함·사원증·사업자등록증 등)<span class="req">*</span><span class="hint">사진 또는 PDF</span></label>
+      <h2>신원 확인 및 직업 검증</h2>
+      <label for="job">현재 직업 / 직군 / 직장명<span class="req">*</span></label>
+      <input type="text" id="job" name="job" required placeholder="예: IT 대기업 마케터, 공기업 행정직, 프리랜서 디자이너">
+
+      <label for="idPhoto">직장/신원 인증 자료<span class="req">*</span><span class="hint">사원증·명함·재직증명서 중 택 1 · 사진 또는 PDF</span></label>
       <input type="file" id="idPhoto" accept="image/*,application/pdf" required>
-      <p class="agree" style="margin-top:8px">주민번호 뒷자리, 주소 등 개인정보는 가리고 <b>이름과 소속만 보이게</b> 올려 주세요.<br>제출하신 서류는 <b>신원 확인용으로만 사용되며, 확인 즉시 파기</b>됩니다.</p>
+      <p class="agree" style="margin-top:8px">주민번호 뒷자리, 주소 등 개인 민감정보는 가리고 <b>이름과 소속만 보이게</b> 올려 주세요.<br>제출하신 자료는 <b>신원 확인용으로만 사용되며, 확인 즉시 파기</b>됩니다.</p>
       <img id="preview" alt="첨부 사진 미리보기">
+
+      <span class="lbl">흡연 여부<span class="req">*</span></span>
+      <div class="opts">
+        <label><input type="radio" name="smoking" value="비흡연" required> 비흡연</label>
+        <label><input type="radio" name="smoking" value="흡연"> 흡연</label>
+      </div>
+
+      <label for="height">키 (cm)<span class="req">*</span><span class="hint">1부 첫인상 및 테이블 밸런스 배정 참고용</span></label>
+      <input type="number" id="height" name="height" required min="140" max="210" inputmode="numeric" placeholder="예: 172">
+
+      <h2>파티 프로필</h2>
+      <p class="muted-s">아래 내용은 당일 <b>프로필 카드</b>에 표시돼요. (닉네임·MBTI·한 줄 소개·취미·이상형)</p>
+      <label for="nickname">프로필 카드용 닉네임<span class="hint">선택 · 입력하지 않으면 실명으로 표시됩니다</span></label>
+      <input type="text" id="nickname" name="nickname" maxlength="20">
+
+      <label for="mbti">MBTI<span class="hint">선택</span></label>
+      <select id="mbti" name="mbti">
+        <option value="">선택 안 함</option>
+        <option>INTJ</option><option>INTP</option><option>ENTJ</option><option>ENTP</option>
+        <option>INFJ</option><option>INFP</option><option>ENFJ</option><option>ENFP</option>
+        <option>ISTJ</option><option>ISFJ</option><option>ESTJ</option><option>ESFJ</option>
+        <option>ISTP</option><option>ISFP</option><option>ESTP</option><option>ESFP</option>
+        <option value="잘 모르겠어요">잘 모르겠어요</option>
+      </select>
+
+      <label for="intro">나를 표현하는 키워드 / 한 줄 자기소개<span class="req">*</span></label>
+      <input type="text" id="intro" name="intro" required maxlength="60" placeholder="예: 주말엔 드라이브와 카페 투어를 즐기는 집순이 탈출러">
+
+      <label for="interests">주요 취미 및 관심사<span class="req">*</span><span class="hint">쉼표로 구분 · 1부 테이블 배정에도 사용</span></label>
+      <input type="text" id="interests" name="interests" required maxlength="60" placeholder="예: 운동, 여행, 전시, 독서, 맛집 탐방">
+
+      <label for="ideal">선호하는 이상형 / 연애 스타일<span class="req">*</span></label>
+      <input type="text" id="ideal" name="ideal" required maxlength="80" placeholder="예: 대화가 잘 통하는 사람, 다정하고 유머 감각 있는 분">
 
       <h2>참가 방식</h2>
       <span class="lbl">자차 이동 여부<span class="req">*</span></span>
@@ -120,27 +157,6 @@
         <label for="friendName">동반 친구 성함<span class="req">*</span><span class="hint">여러 명이면 쉼표로 구분 · 친구도 각자 신청서를 작성해 주세요</span></label>
         <input type="text" id="friendName" name="friendName">
       </div>
-
-      <h2>프로필</h2>
-      <label for="nickname">프로필 카드용 닉네임<span class="hint">선택 · 입력하지 않으면 실명으로 표시됩니다</span></label>
-      <input type="text" id="nickname" name="nickname" maxlength="20">
-
-      <label for="mbti">MBTI<span class="hint">선택</span></label>
-      <select id="mbti" name="mbti">
-        <option value="">선택 안 함</option>
-        <option>INTJ</option><option>INTP</option><option>ENTJ</option><option>ENTP</option>
-        <option>INFJ</option><option>INFP</option><option>ENFJ</option><option>ENFP</option>
-        <option>ISTJ</option><option>ISFJ</option><option>ESTJ</option><option>ESFJ</option>
-        <option>ISTP</option><option>ISFP</option><option>ESTP</option><option>ESFP</option>
-        <option value="잘 모르겠어요">잘 모르겠어요</option>
-      </select>
-
-      <span class="lbl">관심사 키워드 2개<span class="req">*</span><span class="hint">프로필 카드와 1부 테이블 배정에 사용</span></span>
-      <div class="row">
-        <input type="text" id="interest1" required placeholder="예: 캠핑" maxlength="20" aria-label="관심사 1">
-        <input type="text" id="interest2" required placeholder="예: 와인" maxlength="20" aria-label="관심사 2">
-      </div>
-
 
       <label for="memo">하고 싶은 말<span class="hint">선택</span></label>
       <textarea id="memo" name="memo"></textarea>
@@ -161,7 +177,7 @@
 
 <script>
   // ▼▼▼ 따옴표 안을 통째로 지우고 Apps Script 웹 앱 URL(/exec로 끝남)만 넣으세요 ▼▼▼
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEEFQQHlyhs2S_T13OsD1sx5CByzLzFGCpatWuUzAX1vOP5wO226vmnQ0cdSw51uHaFQ/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5PvY-JOcowe37Ra_ctM12ia_IJUdwp1ElUR4CW86vxk7Jsdyu7DlBUqQEsunXciRlPA/exec';
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
   const $ = id => document.getElementById(id);
@@ -234,7 +250,6 @@
     btn.disabled = true; btn.textContent = '제출 중... (사진 업로드 포함)'; msg.className = 'msg';
     try {
       const data = Object.fromEntries(new FormData(form).entries());
-      data.interests = $('interest1').value.trim() + ', ' + $('interest2').value.trim();
       data.idPhoto = await photoToBase64($('idPhoto').files[0]);
 
       const res = await fetch(SCRIPT_URL, {
