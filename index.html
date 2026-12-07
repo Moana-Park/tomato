@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mellow Christmas Eve : 프라이빗 크리스마스 살롱 · 참가 신청</title>
+<style>
+  :root { --red:#9b2c2c; --green:#2f4a3a; --cream:#fbf7f0; --line:#e6ddd0; --text:#2a2420; --muted:#7a6f66; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--text);
+         font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.5; }
+  .wrap { max-width:600px; margin:32px auto 60px; padding:0 16px; }
+  .hero { background:var(--green); color:#fff; border-radius:18px 18px 0 0; padding:30px 28px 26px; }
+  .hero small { letter-spacing:.12em; opacity:.8; font-size:12px; }
+  .hero h1 { margin:6px 0 4px; font-size:26px; }
+  .hero p { margin:0; opacity:.9; font-size:15px; }
+  .card { background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 18px 18px; padding:26px 28px 30px; }
+  .info { display:grid; grid-template-columns:88px 1fr; gap:6px 12px; font-size:14px; margin:0 0 18px; }
+  .info dt { color:var(--muted); }
+  .info dd { margin:0; }
+  .fee { background:#f6f1e8; border-radius:12px; padding:14px 16px; font-size:14px; margin-bottom:8px; }
+  .fee b { color:var(--red); }
+  .sec { font-size:15px; margin:20px 0 8px; }
+  h2 { font-size:16px; margin:28px 0 4px; padding-top:18px; border-top:1px solid var(--line); }
+  label, .lbl { display:block; font-weight:600; font-size:14px; margin:16px 0 6px; }
+  .req { color:var(--red); margin-left:2px; }
+  .hint { font-weight:400; color:var(--muted); font-size:12px; margin-left:4px; }
+  input[type=text], input[type=tel], input[type=number], input[type=file], select, textarea {
+    width:100%; padding:12px 14px; font-size:15px; border:1px solid var(--line); border-radius:10px; font-family:inherit; background:#fff; }
+  input:focus, textarea:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px #2f4a3a22; }
+  textarea { min-height:90px; resize:vertical; }
+  .row { display:flex; gap:10px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opts label { margin:0; font-weight:500; display:flex; align-items:center; gap:6px; border:1px solid var(--line);
+                border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .opts input { accent-color:var(--green); }
+  .opts label:has(input:checked) { border-color:var(--green); background:#eef3ef; }
+  #friendWrap { display:none; }
+  .agree { font-size:13px; background:#f6f1e8; border-radius:10px; padding:12px 14px; color:var(--muted); }
+  .hp { position:absolute; left:-9999px; }
+  #preview { display:none; margin-top:8px; max-width:180px; border-radius:8px; border:1px solid var(--line); }
+  button { margin-top:26px; width:100%; padding:15px; font-size:16px; font-weight:700; color:#fff;
+           background:var(--red); border:0; border-radius:12px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { margin-top:16px; padding:12px 14px; border-radius:10px; font-size:14px; display:none; }
+  .msg.ok { display:block; background:#e8f3ec; color:#1f6a3e; }
+  .msg.err { display:block; background:#fbeaea; color:#9b2c2c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <small>2026 CHRISTMAS EVE · PRIVATE SALON</small>
+    <h1>Mellow Christmas Eve</h1>
+    <p>프라이빗 크리스마스 살롱</p>
+  </div>
+  <div class="card">
+    <dl class="info">
+      <dt>일시</dt><dd>2026년 12월 24일 (목) 14:00 ~ 17:00 (3시간)</dd>
+      <dt>장소</dt><dd>카페 멜로우토마토</dd>
+      <dt>주소</dt><dd>경기도 가평군 북면 가화로 1241</dd>
+      <dt>대상</dt><dd>만 24세 ~ 34세 미혼 남녀 (1992년생 ~ 2001년생)<br><span style="color:var(--muted);font-size:13px">자차 이동 필수 (동반 친구 차량 탑승 가능)</span></dd>
+      <dt>인원</dt><dd>최소 10명(남 5 · 여 5) ~ 최대 20명(남 10 · 여 10)</dd>
+    </dl>
+
+    <h3 class="sec">참가비</h3>
+    <div class="fee">
+      • 기본 1인 <b>65,000원</b> / 친구 동반(2인 이상) 1인 <b>60,000원</b><br>
+      • 포함 내역: 웰컴 드링크, 핑거푸드 및 페어링 메뉴, 논알콜 샴페인<br>
+      <span style="color:var(--muted);font-size:13px">※ 메뉴 구성은 매장 사정에 따라 일부 변경될 수 있습니다.</span>
+    </div>
+
+    <h3 class="sec">모집 인원 및 진행 안내</h3>
+    <div class="fee">
+      • 정원: 최소 10명(남 5 · 여 5) ~ 최대 20명(남 10 · 여 10)<br>
+      • 성비 <b>1:1 매칭 원칙</b>으로 운영되며, 각 성별 최소 인원(5명) 미달 시 행사가 취소될 수 있습니다.<br>
+      • 신청서 검토 후 <b>참석 확정자에게는 개별 안내</b>드립니다.<br>
+      • 진행 절차: 신청서 제출 → 검토 및 선정 → 선정되신 분께 개별 연락 (입금 안내) → 참가 확정
+    </div>
+
+    <form id="applyForm" novalidate>
+      <h2>기본 정보</h2>
+      <label for="name">성함<span class="req">*</span></label>
+      <input type="text" id="name" name="name" required autocomplete="name">
+
+      <span class="lbl">성별<span class="req">*</span></span>
+      <div class="opts">
+        <label><input type="radio" name="gender" value="남성" required> 남성</label>
+        <label><input type="radio" name="gender" value="여성"> 여성</label>
+      </div>
+
+      <label for="birthYear">출생연도<span class="req">*</span><span class="hint">예: 1995</span></label>
+      <input type="number" id="birthYear" name="birthYear" required min="1990" max="2001" inputmode="numeric">
+
+      <label for="phone">연락처<span class="req">*</span></label>
+      <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000" autocomplete="tel">
+
+      <h2>신원 확인</h2>
+      <label for="job">직장명 / 직군<span class="req">*</span></label>
+      <input type="text" id="job" name="job" required placeholder="예: ○○전자 / 마케팅">
+
+      <label for="idPhoto">직업 확인 서류 (명함·사원증·사업자등록증 등)<span class="req">*</span><span class="hint">사진 또는 PDF</span></label>
+      <input type="file" id="idPhoto" accept="image/*,application/pdf" required>
+      <p class="agree" style="margin-top:8px">주민번호 뒷자리, 주소 등 개인정보는 가리고 <b>이름과 소속만 보이게</b> 올려 주세요.<br>제출하신 서류는 <b>신원 확인용으로만 사용되며, 확인 즉시 파기</b>됩니다.</p>
+      <img id="preview" alt="첨부 사진 미리보기">
+
+      <h2>참가 방식</h2>
+      <span class="lbl">자차 이동 여부<span class="req">*</span></span>
+      <div class="opts">
+        <label><input type="radio" name="car" value="자차로 이동 (본인 운전)" required> 자차로 이동 (본인 운전)</label>
+        <label><input type="radio" name="car" value="동반 친구 차량 탑승"> 동반 친구 차량 탑승</label>
+      </div>
+
+      <span class="lbl">친구 동반 신청 여부<span class="req">*</span></span>
+      <div class="opts">
+        <label><input type="radio" name="companion" value="단독 신청" required> 단독 신청</label>
+        <label><input type="radio" name="companion" value="동성 친구 동반 신청 (2인 이상)"> 동성 친구 동반 (2인 이상)</label>
+      </div>
+      <div id="friendWrap">
+        <label for="friendName">동반 친구 성함<span class="req">*</span><span class="hint">여러 명이면 쉼표로 구분 · 친구도 각자 신청서를 작성해 주세요</span></label>
+        <input type="text" id="friendName" name="friendName">
+      </div>
+
+      <h2>프로필</h2>
+      <label for="nickname">프로필 카드용 닉네임<span class="hint">선택 · 입력하지 않으면 실명으로 표시됩니다</span></label>
+      <input type="text" id="nickname" name="nickname" maxlength="20">
+
+      <label for="mbti">MBTI<span class="hint">선택</span></label>
+      <select id="mbti" name="mbti">
+        <option value="">선택 안 함</option>
+        <option>INTJ</option><option>INTP</option><option>ENTJ</option><option>ENTP</option>
+        <option>INFJ</option><option>INFP</option><option>ENFJ</option><option>ENFP</option>
+        <option>ISTJ</option><option>ISFJ</option><option>ESTJ</option><option>ESFJ</option>
+        <option>ISTP</option><option>ISFP</option><option>ESTP</option><option>ESFP</option>
+        <option value="잘 모르겠어요">잘 모르겠어요</option>
+      </select>
+
+      <span class="lbl">관심사 키워드 2개<span class="req">*</span><span class="hint">프로필 카드와 1부 테이블 배정에 사용</span></span>
+      <div class="row">
+        <input type="text" id="interest1" required placeholder="예: 캠핑" maxlength="20" aria-label="관심사 1">
+        <input type="text" id="interest2" required placeholder="예: 와인" maxlength="20" aria-label="관심사 2">
+      </div>
+
+
+      <label for="memo">하고 싶은 말<span class="hint">선택</span></label>
+      <textarea id="memo" name="memo"></textarea>
+
+      <h2>환불 규정</h2>
+      <p class="agree">성비 유지를 위해 <b>행사 5일 전(12월 19일)까지 100% 환불</b>, 이후에는 환불이 불가하며 지인 양도만 가능합니다.</p>
+      <div class="opts">
+        <label><input type="checkbox" id="refund" name="refund" value="동의합니다" required> 환불 규정에 동의합니다</label>
+      </div>
+
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" id="submitBtn">신청서 제출</button>
+      <div id="msg" class="msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ▼▼▼ 따옴표 안을 통째로 지우고 Apps Script 웹 앱 URL(/exec로 끝남)만 넣으세요 ▼▼▼
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEEFQQHlyhs2S_T13OsD1sx5CByzLzFGCpatWuUzAX1vOP5wO226vmnQ0cdSw51uHaFQ/exec';
+  // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+  const $ = id => document.getElementById(id);
+  const form = $('applyForm'), btn = $('submitBtn'), msg = $('msg');
+  const show = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); };
+
+  // 동반 신청 시 친구 성함 칸 표시
+  form.querySelectorAll('input[name=companion]').forEach(r => r.addEventListener('change', () => {
+    const pair = form.companion.value === '동성 친구 동반 신청 (2인 이상)';
+    $('friendWrap').style.display = pair ? 'block' : 'none';
+    $('friendName').required = pair;
+  }));
+
+  // 사진 미리보기
+  $('idPhoto').addEventListener('change', () => {
+    const f = $('idPhoto').files[0];
+    const img = f && /^image\//.test(f.type);
+    $('preview').style.display = img ? 'block' : 'none';
+    if (img) $('preview').src = URL.createObjectURL(f);
+  });
+
+  // 사진을 최대 1600px JPEG로 줄여 base64로 변환 (전송 용량 절약)
+  function photoToBase64(file) {
+    return new Promise((resolve, reject) => {
+      if (file.type === 'application/pdf') {
+        if (file.size > 10 * 1024 * 1024) return reject(new Error('파일 용량이 너무 큽니다(10MB 이하).'));
+        const r = new FileReader();
+        r.onload = () => resolve({ type: 'application/pdf', base64: String(r.result).split(',')[1] });
+        r.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
+        return r.readAsDataURL(file);
+      }
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve({ type: 'image/jpeg', base64: c.toDataURL('image/jpeg', 0.85).split(',')[1] });
+      };
+      img.onerror = () => {   // 브라우저가 못 여는 형식(HEIC 등)은 원본 그대로
+        if (file.size > 10 * 1024 * 1024) return reject(new Error('사진 용량이 너무 큽니다(10MB 이하).'));
+        const r = new FileReader();
+        r.onload = () => resolve({ type: file.type || 'image/jpeg', base64: String(r.result).split(',')[1] });
+        r.onerror = () => reject(new Error('사진을 읽지 못했습니다.'));
+        r.readAsDataURL(file);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!form.checkValidity()) {
+      const bad = form.querySelector(':invalid');
+      const label = bad.closest('.opts')?.previousElementSibling?.firstChild?.textContent
+                 || bad.labels?.[0]?.firstChild?.textContent || bad.getAttribute('aria-label') || '필수 항목';
+      show(label.trim() + ' 항목을 확인해 주세요.', false);
+      bad.focus();
+      return;
+    }
+    const year = Number($('birthYear').value);
+    const pair = form.companion.value === '동성 친구 동반 신청 (2인 이상)';
+    if (year < (pair ? 1990 : 1992) || year > 2001) {
+      show('참가 대상은 ' + (pair ? '1990' : '1992') + '년생 ~ 2001년생입니다.', false); return;
+    }
+    if (SCRIPT_URL.includes('여기에_배포_ID')) {
+      show('SCRIPT_URL이 아직 설정되지 않았습니다. 세팅 가이드 4단계를 확인해 주세요.', false); return;
+    }
+
+    btn.disabled = true; btn.textContent = '제출 중... (사진 업로드 포함)'; msg.className = 'msg';
+    try {
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.interests = $('interest1').value.trim() + ', ' + $('interest2').value.trim();
+      data.idPhoto = await photoToBase64($('idPhoto').files[0]);
+
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || '저장에 실패했습니다.');
+      show('신청이 완료되었습니다. 신청서 검토 후 참석 확정자에게는 개별 안내드립니다.', true);
+      form.reset(); $('preview').style.display = 'none'; $('friendWrap').style.display = 'none';
+    } catch (err) {
+      show('제출 중 문제가 생겼습니다: ' + err.message, false);
+    } finally {
+      btn.disabled = false; btn.textContent = '신청서 제출';
+    }
+  });
+</script>
+</body>
+</html>
